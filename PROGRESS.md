@@ -32,3 +32,8 @@
 
 ## T08 — README và kiểm tra cuối
 - Xong: `README.md`, `docs/08_cv_bullets.md`. Việc còn lại của người dùng: `HUMAN_TASKS.md` và `git push`.
+
+## Sau T08 — sửa đề xuất A/B (người dùng duyệt)
+- Lý do: chỉ 470/1.192 người chưa thắng từng thua; lọc theo "sắp thua" còn làm lệch hai nhóm.
+- Đã sửa PRD, kế hoạch A/B (2 giai đoạn: 493 và 1.576 user/nhóm), wireframe, backlog, README, CV bullets.
+- Người dùng yêu cầu không thêm Co-Authored-By; việc viết lại lịch sử cũ và `git push` do người dùng chạy.
