@@ -22,3 +22,7 @@
 
 ## T05 — Dashboard
 - Xong: `scripts/build_dashboard.py`, `dashboard/index.html` (đã xem ảnh chụp headless), `docs/05_looker_studio_guide.md`.
+
+## T06 — PRD và kế hoạch A/B
+- Xong: `docs/06_prd.md`, `docs/06_ab_test_plan.md`, `scripts/sample_size.py`, `data/T06_sample_size.json`.
+- Baseline D1 16,9%, MDE +4 điểm, 1.503 user/nhóm, 70 ngày. Hiệu ứng thực tế có thể chỉ ~2 điểm: đã ghi là rủi ro.
