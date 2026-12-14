@@ -8,7 +8,7 @@ Case study Product Owner mobile app trên dữ liệu Firebase/GA4 công khai c�
 - **Dữ liệu:** 5.700.000 event, 15.175 user, 114 ngày (2018-06-12 → 2018-10-03), Android và iOS.
 - **Phát hiện chính:** người không thắng được ván nào ở ngày cài hiếm khi quay lại.
 - **Đề xuất:** "Ván đầu chắc thắng" (ván đầu dễ, gợi ý từ nước đầu), kiểm chứng bằng A/B test hai giai đoạn.
-- **Trạng thái:** phân tích và đề xuất đã xong; tính năng chưa phát triển, thử nghiệm chưa chạy.
+- **Trạng thái:** phân tích và đề xuất đã xong; tính năng chưa phát triển, thử nghiệm chưa chạy (chỉ có **mô phỏng**).
 
 Xem nhanh: [PRD](docs/06_prd.md) · [Insight](docs/04_insights.md) · [Dashboard](dashboard/index.html)
 (tải về rồi mở bằng trình duyệt).
@@ -67,11 +67,17 @@ Một chi tiết định hình thiết kế: chỉ 470 trong 1.192 người chơ
 (`data/T06_day0_nowin.csv`), nên can thiệp phải tác động từ đầu ván. Hiệu ứng thực tế lên D1 có thể nhỏ hơn MDE,
 khi đó giai đoạn 2 sẽ không kết luận được.
 
+## Mô phỏng A/B test (không phải kết quả thật)
+
+[docs/09_ab_test_simulation.md](docs/09_ab_test_simulation.md) là **mô phỏng**: user giả, tác động do người viết giả định,
+baseline lấy từ dữ liệu thật. Nó dùng để tập dượt cách đọc kết quả, không chứng minh giải pháp có hiệu quả.
+Mô phỏng chỉ ra hai guardrail trong kế hoạch còn yếu (quy tắc crash hay báo động giả, ngưỡng gỡ app nhỏ hơn độ nhiễu).
+
 ## Cấu trúc
 
 ```
 sql/          truy vấn BigQuery (mỗi file dữ liệu có một file SQL cùng tên)
-data/         kết quả truy vấn (CSV, JSON)
+data/         kết quả truy vấn (CSV, JSON); file SIM_* là dữ liệu mô phỏng
 scripts/      chạy SQL, vẽ biểu đồ, dashboard, wireframe, cỡ mẫu
 reports/      biểu đồ PNG
 docs/         từ điển event, metrics, insight, PRD, kế hoạch A/B, hướng dẫn Looker Studio
@@ -101,6 +107,8 @@ python scripts/make_figures.py
 python scripts/build_dashboard.py
 python scripts/sample_size.py
 python scripts/build_wireframes.py
+python scripts/simulate_ab.py       # MÔ PHỎNG
+python scripts/analyze_ab.py
 
 # Kiểm định
 python scripts/task.py verify-all
@@ -111,7 +119,7 @@ python scripts/task.py verify-all
 - Dữ liệu công khai đã **làm mờ**: có NULL, giá trị trống, `<Other>`. Không đại diện cho một sản phẩm đang vận hành.
 - Dữ liệu năm 2018, chỉ 114 ngày; 4.319 trong 15.175 user có `first_open`.
 - Mọi quan hệ hành vi và retention là tương quan.
-- A/B test mới ở mức **kế hoạch**; không có kết quả thử nghiệm nào trong repo này.
+- A/B test mới ở mức **kế hoạch**; không có kết quả thử nghiệm nào trong repo này. Các file `SIM_*` là **mô phỏng**.
 - Không tính được doanh thu quảng cáo (không có `ad_impression`); `app_remove` chỉ có trên Android.
 - Ý nghĩa event được suy luận từ tên và tham số, không có tài liệu gốc.
 - DAU iOS tháng 6 dao động bất thường, chưa rõ nguyên nhân.
