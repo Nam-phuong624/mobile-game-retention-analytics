@@ -1,0 +1,22 @@
+{
+  "note": "MÔ PHỎNG - không phải kết quả thử nghiệm",
+  "seed": 20261214,
+  "enroll_days": 84,
+  "stage1_day": 28,
+  "repeats": 20000,
+  "baselines_from_real_data": {
+    "new_users_per_day": 43.39,
+    "start_rate": 0.8659,
+    "android_share": 0.6745,
+    "day0_win": 0.6806,
+    "d1": 0.1811,
+    "removed_7d": 0.4406,
+    "crashed_7d": 0.0516
+  },
+  "assumed_lift": {
+    "day0_win": 0.08,
+    "d1": 0.02,
+    "removed_7d": 0.0,
+    "crashed_7d": 0.0
+  }
+}

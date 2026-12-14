@@ -1,0 +1,9 @@
+check,metric,true_lift,n_per_variant,probability
+xác suất thấy tăng có ý nghĩa,day0_win,0.0,493,0.0249
+xác suất thấy tăng có ý nghĩa,day0_win,0.05,493,0.4095
+xác suất thấy tăng có ý nghĩa,day0_win,0.08,493,0.8069
+xác suất thấy tăng có ý nghĩa,d1,0.0,1576,0.0271
+xác suất thấy tăng có ý nghĩa,d1,0.02,1576,0.2989
+xác suất thấy tăng có ý nghĩa,d1,0.04,1576,0.7984
+báo động giả của quy tắc crash (ngày 28),crashed_7d,0.0,345,0.2761
+báo động giả của quy tắc crash (ngày 84),crashed_7d,0.0,1043,0.1459
