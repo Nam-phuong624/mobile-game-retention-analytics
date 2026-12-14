@@ -65,20 +65,21 @@ def page(filename, title, screen, notes):
 def main():
     OUT.mkdir(exist_ok=True)
     page(
-        "01_first_game_hint.html", "Màn hình 1 — Ván đầu với gợi ý (S1, S2)",
-        f'<div class="bar"><span>Ván 1/3</span><span>Còn 4 bước {tag(1)}</span></div>'
+        "01_first_game_hint.html", "Màn hình 1 — Ván đầu dễ, gợi ý từ nước đầu (S1, S2)",
+        f'<div class="bar"><span>Ván 1/3</span><span>Còn 14 bước {tag(1)}</span></div>'
         f'<div>{board(BOARD)}</div>'
         f'<div class="box">{tag(2)} Phủ cả bàn bằng một màu, bắt đầu từ góc trên trái</div>'
         f'<div class="box">{tag(3)} Gợi ý: thử màu <strong>B</strong></div>{colors("B")}',
         [
             "Ván đầu dùng bàn S, số bước rộng hơn mức thường (S1). Bộ đếm luôn thấy được.",
             "Một câu hướng dẫn luật chơi, không dùng màn tutorial riêng để không trì hoãn ván đầu.",
-            "Khi còn ít bước mà chưa phủ xong, nút màu nên chọn được viền đậm (S2). Ghi event "
-            "<code>ftue_hint_used</code> khi user chọn đúng nút được gợi ý.",
+            "Ngay từ nước đầu, nút màu nên chọn được viền đậm (S2); ván 2-3 chỉ hiện khi người chơi dừng lâu. "
+            "Ghi <code>ftue_hint_shown</code>, <code>ftue_hint_used</code>, và <code>ftue_game_exit</code> "
+            "nếu rời ván chưa xong.",
         ],
     )
     page(
-        "02_rescue_popup.html", "Màn hình 2 — Cứu thua (S3)",
+        "02_rescue_popup.html", "Màn hình 2 — Cứu thua (S3, phần phụ)",
         f'<div class="bar"><span>Ván 1/3</span><span>Còn 0 bước</span></div><div>{board(BOARD)}</div>{colors()}'
         '<div class="veil"><div class="modal">'
         f"<strong>Sắp được rồi!</strong><span>Tặng bạn 3 bước miễn phí {tag(1)}</span>"
@@ -86,8 +87,8 @@ def main():
         f'<div class="btn">Chơi lại từ đầu {tag(3)}</div></div></div>',
         [
             "Chỉ hiện trong 3 ván đầu, một lần mỗi ván. Không bắt xem quảng cáo.",
-            "Nhóm thử nghiệm ghi <code>ftue_rescue_shown</code>. Cả hai nhóm ghi "
-            "<code>ftue_rescue_eligible</code> đúng thời điểm này; nhóm đối chứng thấy màn thua như cũ.",
+            "Nhóm thử nghiệm ghi <code>ftue_rescue_shown</code>; nhóm đối chứng thấy màn thua như cũ. "
+            "Phần này là phụ: đa số người chưa thắng không đi tới màn thua.",
             "Luôn có đường từ chối, không chặn người muốn tự thử lại.",
         ],
     )
