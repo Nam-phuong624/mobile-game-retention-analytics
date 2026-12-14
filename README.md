@@ -7,7 +7,7 @@ Case study Product Owner mobile app trên dữ liệu Firebase/GA4 công khai c�
 - **Câu hỏi:** user mới rời game ở đâu, và nên làm gì trước?
 - **Dữ liệu:** 5.700.000 event, 15.175 user, 114 ngày (2018-06-12 → 2018-10-03), Android và iOS.
 - **Phát hiện chính:** người không thắng được ván nào ở ngày cài hiếm khi quay lại.
-- **Đề xuất:** "Ván đầu chắc thắng" (ván đầu dễ, gợi ý, cứu thua), kiểm chứng bằng A/B test.
+- **Đề xuất:** "Ván đầu chắc thắng" (ván đầu dễ, gợi ý từ nước đầu), kiểm chứng bằng A/B test hai giai đoạn.
 - **Trạng thái:** phân tích và đề xuất đã xong; tính năng chưa phát triển, thử nghiệm chưa chạy.
 
 Xem nhanh: [PRD](docs/06_prd.md) · [Insight](docs/04_insights.md) · [Dashboard](dashboard/index.html)
@@ -56,8 +56,16 @@ D1 Android là 22,7% nếu tính mọi event, nhưng 19,8% khi bỏ `app_remove`
 
 ### Kế hoạch A/B test
 
-Đây là **kế hoạch**, chưa chạy. Baseline D1 16,9% (tháng 8–9), MDE +4 điểm %, 1.503 user mỗi nhóm, khoảng 70 ngày
-tuyển user (`data/T06_sample_size.json`). Hiệu ứng thực tế có thể nhỏ hơn MDE, khi đó thử nghiệm sẽ không kết luận được.
+Đây là **kế hoạch**, chưa chạy. Đối tượng là user mới có bắt đầu ván (`data/T06_sample_size.json`):
+
+| Giai đoạn | Chỉ số | Baseline | MDE | User mỗi nhóm | Ngày tuyển |
+|---|---|---:|---:|---:|---:|
+| 1 | Thắng ≥ 1 ván ở ngày cài | 68,1% | +8 điểm % | 493 | 27 |
+| 2 | D1 retention | 18,1% | +4 điểm % | 1.576 | 84 |
+
+Một chi tiết định hình thiết kế: chỉ 470 trong 1.192 người chơi mà chưa thắng từng thua một ván
+(`data/T06_day0_nowin.csv`), nên can thiệp phải tác động từ đầu ván. Hiệu ứng thực tế lên D1 có thể nhỏ hơn MDE,
+khi đó giai đoạn 2 sẽ không kết luận được.
 
 ## Cấu trúc
 
