@@ -15,3 +15,7 @@
 - Xong: 5 CSV bắt buộc + `T03_level_difficulty`, `T03_activation_retention`, `T03_weekly_north_star`, `T03_monetization`.
 - Lưu ý: D1 Android "active bất kỳ" bị thổi phồng bởi `app_remove`; dùng cột `*_in_app` để ra quyết định.
 - Remote `origin` đã thêm (chưa push, người dùng tự push).
+
+## T04 — Insight
+- Xong: `scripts/make_figures.py`, 7 hình, `docs/04_insights.md`.
+- Insight mạnh nhất: không thắng ở ngày cài → D1 thấp (đã kiểm tra trong cùng nhóm số ván). Dùng cho PRD ở T06.
