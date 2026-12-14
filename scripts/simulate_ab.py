@@ -109,13 +109,18 @@ def power_table(rng, base, plan, users):
     for day, full_day in ((STAGE1_DAY, STAGE1_DAY - 7), (ENROLL_DAYS, ENROLL_DAYS)):
         android = sum(1 for u in users if u["enroll_day"] <= full_day and u["crashed_7d"] != "")
         n = android // 2
-        for metric, margin, label in [("crashed_7d", 0.01, "crash"), ("removed_7d", 0.02, "gỡ app")]:
+        # Quy tắc cũ: crash chỉ cần chênh >= 1 điểm; gỡ app cần chênh >= 2 điểm VÀ có ý nghĩa.
+        for metric, margin, need_significance, label in [("crashed_7d", 0.01, False, "crash"),
+                                                         ("removed_7d", 0.02, True, "gỡ app")]:
             p = base[metric]
             a = rng.binomial(n, p, REPEATS) / n
             b = rng.binomial(n, p, REPEATS) / n
-            out.append({"check": f"quy tắc cũ, {label} cao hơn ngưỡng (ngày {day})", "metric": metric,
+            old = b - a >= margin - 1e-12
+            if need_significance:
+                old = old & (z_harm(a, b, n) > Z_MILESTONE)
+            out.append({"check": f"quy tắc cũ, {label} (ngày {day})", "metric": metric,
                         "true_lift": 0.0, "n_per_variant": n,
-                        "probability": round(float(np.mean(b - a >= margin - 1e-12)), 4)})
+                        "probability": round(float(np.mean(old)), 4)})
             out.append({"check": f"quy tắc mới, {label} hại có ý nghĩa (ngày {day})", "metric": metric,
                         "true_lift": 0.0, "n_per_variant": n,
                         "probability": round(float(np.mean(z_harm(a, b, n) > Z_MILESTONE)), 4)})
