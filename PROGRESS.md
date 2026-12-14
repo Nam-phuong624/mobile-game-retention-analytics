@@ -10,3 +10,8 @@
 
 ## T02 — Metric framework
 - Xong: `docs/02_metrics.md`. North Star = Weekly Winning Players. Cohort theo `first_open`; gỡ app chỉ Android.
+
+## T03 — Phân tích SQL
+- Xong: 5 CSV bắt buộc + `T03_level_difficulty`, `T03_activation_retention`, `T03_weekly_north_star`, `T03_monetization`.
+- Lưu ý: D1 Android "active bất kỳ" bị thổi phồng bởi `app_remove`; dùng cột `*_in_app` để ra quyết định.
+- Remote `origin` đã thêm (chưa push, người dùng tự push).
