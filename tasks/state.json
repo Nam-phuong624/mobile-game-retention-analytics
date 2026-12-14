@@ -42,9 +42,9 @@
       "passed_at": "2026-12-14T15:40:10"
     },
     "T08": {
-      "status": "in_progress",
+      "status": "passed",
       "started_at": "2026-12-14T15:40:11",
-      "passed_at": null
+      "passed_at": "2026-12-14T15:40:46"
     }
   }
 }
