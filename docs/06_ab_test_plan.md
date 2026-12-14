@@ -5,20 +5,29 @@
 
 Tính lại: `python scripts/sample_size.py` → `data/T06_sample_size.json`.
 
+Một thử nghiệm, **đọc kết quả ở hai mốc đã định trước**:
+
+- **Giai đoạn 1 (khoảng 4 tuần):** can thiệp có làm nhiều người thắng hơn không?
+- **Giai đoạn 2 (khoảng 12 tuần tính từ đầu):** thắng nhiều hơn có làm họ quay lại không? Chỉ chạy tiếp nếu giai đoạn 1 đạt.
+
 ## Giả thuyết
 
-Nếu user mới gần như chắc chắn thắng trong 3 ván đầu (ván đầu dễ, gợi ý, cứu thua), thì D1 retention sẽ tăng,
-vì họ trải nghiệm được giá trị cốt lõi của game ngay ngày đầu.
+1. Nếu user mới chơi ván đầu dễ hơn và được gợi ý từ những nước đầu, thì tỷ lệ thắng ít nhất 1 ván ở ngày cài tăng.
+2. Nếu tỷ lệ đó tăng, D1 retention tăng theo, vì người chơi trải nghiệm được giá trị cốt lõi ngay ngày đầu.
 
 ## Chỉ số chính
 
-**D1 retention của user mới**: tỷ lệ user có `first_open` quay lại đúng ngày +1, loại event hệ thống.
+| Giai đoạn | Chỉ số | Baseline | MDE (tuyệt đối) |
+|---|---|---:|---:|
+| 1 | Tỷ lệ thắng ≥ 1 ván ở ngày cài | 68,1% | +8 điểm % |
+| 2 | D1 retention, loại event hệ thống | 18,1% | +4 điểm % |
 
-- Baseline: **16,9%** (2.647 user mới, cohort 2018-08-01 → 2018-09-30, `data/T03_ab_baseline.csv`).
-- MDE: **+4 điểm %** (tuyệt đối).
+Baseline tính trên 2.292 user mới có bắt đầu ván, cohort 2018-08-01 → 2018-09-30 (`data/T03_ab_baseline.csv`).
 
-Chỉ số phụ (không dùng để quyết định một mình): tỷ lệ thắng ≥ 1 ván ở ngày cài (kiểm tra cơ chế có hoạt động),
-số ván bắt đầu ở ngày cài, D7 retention (chỉ đọc hướng, cỡ mẫu không đủ).
+Chỉ số của giai đoạn 1 chỉ cho biết **cơ chế có hoạt động**: làm game dễ hơn thì người ta thắng nhiều hơn là điều
+dễ đoán. Nó không chứng minh được giá trị sản phẩm. Quyết định phát hành rộng cần thêm giai đoạn 2.
+
+Chỉ số phụ: tỷ lệ bỏ giữa ván đầu, số ván bắt đầu ở ngày cài, D7 retention (chỉ đọc hướng, cỡ mẫu không đủ).
 
 ## Chỉ số bảo vệ
 
@@ -36,30 +45,39 @@ Cỡ mẫu này **không đủ** để phát hiện thay đổi nhỏ ở hai ch
 
 - **Đơn vị ngẫu nhiên:** `user_pseudo_id`, gán tại `first_open` bằng Firebase Remote Config / A/B Testing.
 - **Tỷ lệ:** 50% đối chứng, 50% thử nghiệm. Phân tầng theo platform.
-- **Đối tượng:** mọi user mới (không chỉ người sẽ thua), phân tích theo nhóm được gán (intention-to-treat).
-- **Kiểm tra trước khi đọc kết quả:** sample ratio mismatch (tỷ lệ hai nhóm lệch khỏi 50/50) và event
-  `ftue_rescue_eligible` xuất hiện với tần suất tương đương ở hai nhóm.
+- **Đối tượng phân tích:** user mới **có bắt đầu ít nhất 1 ván** ở ngày cài. Hai nhóm không khác gì nhau trước ván
+  đầu tiên, nên lọc như vậy không làm lệch so sánh. Mọi người đã bắt đầu đều được tính theo nhóm được gán.
+- **Kiểm tra trước khi đọc kết quả:** sample ratio mismatch, và tỷ lệ user bắt đầu ván đầu phải tương đương
+  ở hai nhóm.
 - Nên chạy một đợt A/A ngắn để kiểm tra cách gán và ghi event.
+
+**Vì sao không lọc theo "sắp thua":** ván dễ hơn làm nhóm thử ít thua hơn, nên hai nhóm lọc ra không còn so được.
+Ngoài ra chỉ 470 / 1.192 user "chơi mà chưa thắng" từng thua một ván (`data/T06_day0_nowin.csv`), và người thua
+trong 3 ván đầu không có D1 thấp hơn: 19,2% so với 17,7% (`data/T06_early_loss.csv`).
 
 ## Cỡ mẫu
 
-Kiểm định 2 phía, hai tỷ lệ, alpha = 0,05, power = 0,8.
+Kiểm định 2 phía, hai tỷ lệ, alpha = 0,05, power = 0,8. Khoảng 37,6 user đủ điều kiện mỗi ngày
+(cả hai platform, 100% lưu lượng).
 
-- `n_per_variant` = **1.503** user mỗi nhóm (tổng 3.006).
-- Lượng user mới đủ điều kiện: khoảng 43,4 user/ngày (cả hai platform, 100% lưu lượng).
+- Giai đoạn 1: `n_per_variant` = **493** user mỗi nhóm, 27 ngày.
+- Giai đoạn 2: `n_per_variant` = **1.576** user mỗi nhóm, 84 ngày (gồm cả user của giai đoạn 1).
 
 Đánh đổi giữa MDE và thời gian:
 
-| MDE (điểm %) | User mỗi nhóm | Số ngày tuyển |
-|---:|---:|---:|
-| 2 | 5.764 | 266 |
-| 3 | 2.617 | 121 |
-| **4** | **1.503** | **70** |
-| 5 | 981 | 46 |
+| Giai đoạn | MDE (điểm %) | User mỗi nhóm | Số ngày tuyển |
+|---|---:|---:|---:|
+| 1 | 5 | 1.304 | 70 |
+| 1 | **8** | **493** | **27** |
+| 1 | 10 | 308 | 17 |
+| 2 | 2 | 6.066 | 323 |
+| 2 | 3 | 2.749 | 147 |
+| 2 | **4** | **1.576** | **84** |
+| 2 | 5 | 1.027 | 55 |
 
-**Cảnh báo về độ nhạy:** ước lượng từ dữ liệu quan sát (xem PRD) là D1 chung tăng khoảng 2 điểm % trong kịch bản
-thận trọng. Muốn phát hiện mức đó cần khoảng 9 tháng, không thực tế với lưu lượng này. Thiết kế 70 ngày chỉ
-phát hiện chắc được hiệu ứng từ 4 điểm % trở lên.
+**Cảnh báo về độ nhạy của giai đoạn 2:** ước lượng từ dữ liệu quan sát (xem PRD) là D1 chung tăng khoảng 2 điểm %.
+Muốn phát hiện mức đó cần khoảng 11 tháng, không thực tế với lưu lượng này. Thiết kế 84 ngày chỉ phát hiện chắc
+được hiệu ứng từ 4 điểm % trở lên.
 
 ## Thời gian
 
@@ -67,18 +85,28 @@ phát hiện chắc được hiệu ứng từ 4 điểm % trở lên.
 |---|---|
 | Phát triển và gắn event | 1 sprint (2 tuần) |
 | QA, A/A, phát hành dần (10% lưu lượng, soát crash) | 1 tuần |
-| Tuyển user | 70 ngày (10 tuần trọn, để cân bằng ngày trong tuần) |
+| Tuyển user đến mốc đọc giai đoạn 1 | 28 ngày (4 tuần trọn) |
+| Tuyển tiếp đến mốc đọc giai đoạn 2 (nếu chạy tiếp) | thêm 56 ngày, tổng 84 ngày |
 | Chờ quan sát D7 của cohort cuối | 7 ngày |
 | Phân tích và quyết định | 3 ngày |
 
-Đọc chỉ số chính **một lần** khi đủ cỡ mẫu. Trong lúc chạy chỉ xem guardrail, không dừng sớm vì D1 "trông tốt".
+Mỗi chỉ số chính đọc **một lần** tại mốc của nó. Ở mốc giai đoạn 1 không xem D1. Trong lúc chạy chỉ xem guardrail.
 
 ## Tiêu chí quyết định
+
+Mốc giai đoạn 1:
+
+| Kết quả | Quyết định |
+|---|---|
+| Tỷ lệ thắng tăng, khoảng tin cậy 95% nằm trên 0, guardrail không vi phạm | Chạy tiếp đến mốc giai đoạn 2 |
+| Tỷ lệ thắng không tăng rõ | Can thiệp chưa hoạt động: sửa thiết kế, không kết luận về giả thuyết D1 |
+| Guardrail chất lượng vi phạm | Tắt bằng Remote Config |
+
+Mốc giai đoạn 2:
 
 | Kết quả | Quyết định |
 |---|---|
 | D1 tăng, khoảng tin cậy 95% nằm trên 0, guardrail không vi phạm | Phát hành 100% |
-| D1 tăng có ý nghĩa nhưng guardrail doanh thu cảnh báo | Giữ S1–S2, chỉnh S3 (cứu thua), thử lại |
-| Khoảng tin cậy chứa 0 nhưng tỷ lệ thắng ngày cài tăng rõ | **Không kết luận được.** Không gọi là thất bại; quyết định theo chi phí duy trì và rủi ro, có thể giữ phần rẻ (S1) và tiếp tục đo |
-| Tỷ lệ thắng ngày cài không tăng | Can thiệp chưa hoạt động: sửa thiết kế trước, không kết luận về giả thuyết |
+| D1 tăng có ý nghĩa nhưng guardrail doanh thu cảnh báo | Giữ ván đầu dễ và gợi ý, chỉnh phần cứu thua, thử lại |
+| Khoảng tin cậy chứa 0 | **Không kết luận được.** Không gọi là thất bại; quyết định theo chi phí duy trì và rủi ro, có thể giữ phần rẻ (ván đầu dễ) và tiếp tục đo |
 | D1 giảm có ý nghĩa hoặc guardrail chất lượng vi phạm | Tắt bằng Remote Config |
