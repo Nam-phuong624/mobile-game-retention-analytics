@@ -44,8 +44,8 @@ Không có dấu hiệu phân nhóm lỗi.
 
 Nguồn: `data/SIM_ab_results.csv`. Gỡ app và crash ở mốc 1 chỉ gồm user đã đủ 7 ngày quan sát (vào trong 21 ngày đầu).
 
-Ở mốc 1, gỡ app của nhóm thử cao hơn 5,9 điểm dù tác động được đặt là **0**. Đó là nhiễu: khoảng tin cậy chứa 0.
-Quy tắc cũ ("cao hơn ≥ 2 điểm và có ý nghĩa") không kích hoạt, nhưng ai chỉ nhìn con số chênh lệch sẽ tưởng có hại.
+Ở mốc 1, gỡ app của nhóm thử cao hơn 5,9 điểm dù tác động được đặt là **0**. Đó là nhiễu: khoảng tin cậy chứa 0,
+nên không quy tắc nào kích hoạt, nhưng ai chỉ nhìn con số chênh lệch sẽ tưởng có hại.
 
 ## Quyết định theo quy tắc trong kế hoạch
 
@@ -77,16 +77,18 @@ thử nghiệm sẽ không thấy gì**.
 
 ## Chỗ yếu mà mô phỏng chỉ ra, và đã sửa gì
 
-Bản kế hoạch trước dùng ngưỡng cố định cho hai guardrail. Khi không có tác động nào:
+Bản kế hoạch trước dùng ngưỡng cố định cho hai guardrail, với hai vấn đề khác nhau. Khi không có tác động nào:
 
 | Quy tắc | Báo động giả ở mốc 1 | Ở mốc 2 |
 |---|---:|---:|
 | Cũ: crash nhóm thử cao hơn ≥ 1 điểm % | 31% | 15% |
-| Cũ: gỡ app cao hơn ≥ 2 điểm % (chỉ xét chênh lệch, chưa xét ý nghĩa) | 32% | 18% |
+| Cũ: gỡ app cao hơn ≥ 2 điểm % **và** có ý nghĩa thống kê | 2,5% | 2,5% |
 | Mới: cao hơn có ý nghĩa thống kê (cả hai guardrail) | 2,5% | 2,5% |
 
-Riêng quy tắc gỡ app cũ còn kèm điều kiện "có ý nghĩa thống kê", nên ngưỡng 2 điểm không có tác dụng: mẫu không
-đủ để mức 2 điểm đạt ý nghĩa.
+- **Crash:** quy tắc cũ báo động giả quá nhiều.
+- **Gỡ app:** quy tắc cũ không báo động giả nhiều, nhưng gây hiểu nhầm. Con số "2 điểm %" gợi ý rằng thử nghiệm
+  bắt được mức hại đó, trong khi mức nhỏ nhất phát hiện được là 12,1 điểm ở mốc 1 và 6,1 điểm ở mốc 2
+  (`data/T06_sample_size.json`). Vì mẫu nhỏ, quy tắc mới ở hai mốc đọc cho kết quả giống hệt quy tắc cũ.
 
 Kế hoạch trong `docs/06_ab_test_plan.md` **đã được sửa**: dừng khẩn hằng tuần khi z > 3, đọc tại hai mốc theo ý
 nghĩa thống kê (báo động giả cả đợt khoảng 4,6%), chỉ tính user đủ 7 ngày, và ghi rõ mức hại nhỏ nhất phát hiện được.

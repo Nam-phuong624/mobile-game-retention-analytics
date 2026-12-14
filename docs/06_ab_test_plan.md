@@ -44,7 +44,8 @@ Gỡ app và crash chỉ tính trên user **đã đủ 7 ngày quan sát** tại
 user vào trong 21 ngày đầu).
 
 **Vì sao không dùng ngưỡng cố định** (ví dụ "crash cao hơn ≥ 1 điểm %"): ngưỡng đó nhỏ hơn độ nhiễu của mẫu.
-Khi không có tác động nào, quy tắc này vẫn kích hoạt 31% số lần ở mốc 1 (gỡ app "≥ 2 điểm %": 32%). Quy tắc mới
+Khi không có tác động nào, quy tắc crash như vậy vẫn kích hoạt 31% số lần ở mốc 1. Ngưỡng "gỡ app ≥ 2 điểm %"
+cũng không dùng được: mẫu quá nhỏ để mức 2 điểm phân biệt với nhiễu. Quy tắc mới
 báo động giả 2,5% ở mỗi mốc, và khoảng 4,6% cho cả đợt gồm 10 lần xem hằng tuần cùng 2 mốc đọc
 (`data/SIM_ab_power.csv`, tính bằng mô phỏng).
 
