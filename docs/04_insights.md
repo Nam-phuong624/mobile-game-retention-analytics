@@ -29,7 +29,7 @@ Người chơi nhiều thì cũng thắng nhiều, nên đã so thêm trong cùn
 ở cả 4 nhóm: 1 ván (11,1% so với 8,1%), 2–3 ván (14,3% / 9,6%), 4–9 ván (18,6% / 14,8%), từ 10 ván (36,6% / 18,8%).
 
 - Bằng chứng: `data/T03_activation_retention.csv`, `data/T04_wins_controlled.csv`, `reports/figures/T04_day0_wins_retention.png`, `reports/figures/T04_wins_controlled.png`
-- Đề xuất: thiết kế để user mới gần như chắc chắn thắng ván đầu (bàn nhỏ, gợi ý nước đi, thêm bước miễn phí khi sắp thua), rồi kiểm chứng bằng A/B test.
+- Đề xuất: thiết kế để user mới gần như chắc chắn thắng ván đầu, can thiệp ngay từ đầu ván (bàn nhỏ, gợi ý từ nước đầu), rồi kiểm chứng bằng A/B test. Trong 1.192 người chơi mà chưa thắng chỉ 470 người từng thua (`data/T06_day0_nowin.csv`), nên chỉ cứu lúc sắp thua là không đủ.
 - Độ chắc chắn: đây là **tương quan**. Người giỏi hoặc hứng thú hơn vừa dễ thắng vừa dễ quay lại. Nhóm "1 ván, có thắng" chỉ có 63 user.
 
 ### Insight 2: D1 của user mới giảm một nửa theo thời gian
