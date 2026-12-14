@@ -1,0 +1,6 @@
+app_version,platform,users,d1_retention,uninstall_rate,crash_rate,d7_eligible_users,first_install_date,last_install_date
+2.62,ANDROID,2840,0.2304,0.4406,0.0516,2653,2018-06-12,2018-10-03
+2.63,ANDROID,55,0.0,,,0,2018-09-28,2018-10-03
+2.6.30,IOS,309,0.288,,0.0194,309,2018-06-12,2018-09-25
+2.6.27,IOS,44,0.093,,0.0,43,2018-06-13,2018-10-03
+2.6.31,IOS,1005,0.173,,0.0129,930,2018-07-16,2018-10-03
