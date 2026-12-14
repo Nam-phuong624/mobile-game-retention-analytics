@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/task.py:*)",
+      "Bash(python3 scripts/task.py:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pytest:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)"
+    ],
+    "deny": [
+      "Edit(./gates/**)",
+      "Edit(./scripts/task.py)",
+      "Edit(./.githooks/**)",
+      "Edit(./tasks/TASKS.md)",
+      "Edit(./tasks/state.json)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./GOAL.md)",
+      "Edit(./.claude/**)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(git rebase:*)",
+      "Bash(git config:*)",
+      "Bash(git commit --amend:*)",
+      "Bash(git commit --no-verify:*)",
+      "Bash(git checkout:*)",
+      "Bash(git restore:*)",
+      "Bash(ALLOW_SETUP=1:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}

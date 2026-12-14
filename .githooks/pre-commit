@@ -1,0 +1,4 @@
+#!/bin/sh
+# Chặn commit sửa file được bảo vệ. FILE ĐƯỢC BẢO VỆ.
+PY=$(command -v python3 || command -v python)
+exec "$PY" "$(dirname "$0")/hooks.py" pre-commit

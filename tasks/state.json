@@ -1,0 +1,50 @@
+{
+  "current": null,
+  "tasks": {
+    "T00": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T01": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T02": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T03": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T04": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T05": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T06": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T07": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    },
+    "T08": {
+      "status": "pending",
+      "started_at": null,
+      "passed_at": null
+    }
+  }
+}

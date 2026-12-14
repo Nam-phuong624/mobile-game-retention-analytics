@@ -1,0 +1,4 @@
+#!/bin/sh
+# Kiểm tra định dạng commit message. FILE ĐƯỢC BẢO VỆ.
+PY=$(command -v python3 || command -v python)
+exec "$PY" "$(dirname "$0")/hooks.py" commit-msg "$1"
