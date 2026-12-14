@@ -29,3 +29,6 @@
 
 ## T07 — Wireframe và backlog
 - Xong: `scripts/build_wireframes.py`, 3 file trong `wireframes/`, `backlog/user_stories.csv` (10 story, 2 sprint).
+
+## T08 — README và kiểm tra cuối
+- Xong: `README.md`, `docs/08_cv_bullets.md`. Việc còn lại của người dùng: `HUMAN_TASKS.md` và `git push`.
