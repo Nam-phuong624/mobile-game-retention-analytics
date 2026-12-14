@@ -7,3 +7,6 @@
 ## T01 — Từ điển event
 - Xong: `docs/01_event_dictionary.md`, `data/T01_*.csv`.
 - 37 event. Có kiếm tiền nhưng mỏng: `ad_reward` 354 user, `in_app_purchase` 27 user. `app_remove` chỉ Android.
+
+## T02 — Metric framework
+- Xong: `docs/02_metrics.md`. North Star = Weekly Winning Players. Cohort theo `first_open`; gỡ app chỉ Android.
