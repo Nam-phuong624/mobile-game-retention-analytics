@@ -23,6 +23,9 @@ SEED = 20261214
 ENROLL_DAYS = 84
 STAGE1_DAY = 28
 REPEATS = 20000
+Z_MILESTONE, Z_WEEKLY = 1.959964, 3.0
+# Tuần thứ k = đã đủ 7 ngày quan sát cho k tuần tuyển; tuần 3 là mốc 1, tuần 12 là mốc 2.
+WEEKS, MILESTONE_WEEKS = 12, [3, 12]
 
 # GIẢ ĐỊNH về tác động thật của can thiệp (tuyệt đối). Không đo được từ dữ liệu.
 ASSUMED_LIFT = {
@@ -87,6 +90,13 @@ def share_significant(rng, p, lift, n):
     return float(np.mean(z > 1.959964))
 
 
+def z_harm(a, b, n):
+    """z của (nhóm thử - đối chứng); dương = nhóm thử có tỷ lệ cao hơn (xấu cho gỡ app, crash)."""
+    pooled = (a + b) / 2
+    se = np.sqrt(pooled * (1 - pooled) * 2 / n)
+    return np.divide(b - a, se, out=np.zeros_like(se), where=se > 0)
+
+
 def power_table(rng, base, plan, users):
     out = []
     n1, n2 = plan["n_per_variant"], plan["phase2"]["n_per_variant"]
@@ -94,15 +104,34 @@ def power_table(rng, base, plan, users):
         for lift in lifts:
             out.append({"check": "xác suất thấy tăng có ý nghĩa", "metric": metric, "true_lift": lift,
                         "n_per_variant": n, "probability": round(share_significant(rng, base[metric], lift, n), 4)})
-    # Quy tắc crash trong kế hoạch: nhóm thử cao hơn >= 1 điểm %. Không có tác động thật thì báo động bao lâu một lần?
-    for day in (STAGE1_DAY, ENROLL_DAYS):
-        android = sum(1 for u in users if u["enroll_day"] <= day and u["crashed_7d"] != "")
+    # Guardrail Android, không có tác động thật: mỗi quy tắc báo động giả bao lâu một lần?
+    # Chỉ tính user đã đủ 7 ngày quan sát tại thời điểm đọc.
+    for day, full_day in ((STAGE1_DAY, STAGE1_DAY - 7), (ENROLL_DAYS, ENROLL_DAYS)):
+        android = sum(1 for u in users if u["enroll_day"] <= full_day and u["crashed_7d"] != "")
         n = android // 2
-        a = rng.binomial(n, base["crashed_7d"], REPEATS) / n
-        b = rng.binomial(n, base["crashed_7d"], REPEATS) / n
-        out.append({"check": f"báo động giả của quy tắc crash (ngày {day})", "metric": "crashed_7d",
-                    "true_lift": 0.0, "n_per_variant": n,
-                    "probability": round(float(np.mean(b - a >= 0.01 - 1e-12)), 4)})
+        for metric, margin, label in [("crashed_7d", 0.01, "crash"), ("removed_7d", 0.02, "gỡ app")]:
+            p = base[metric]
+            a = rng.binomial(n, p, REPEATS) / n
+            b = rng.binomial(n, p, REPEATS) / n
+            out.append({"check": f"quy tắc cũ, {label} cao hơn ngưỡng (ngày {day})", "metric": metric,
+                        "true_lift": 0.0, "n_per_variant": n,
+                        "probability": round(float(np.mean(b - a >= margin - 1e-12)), 4)})
+            out.append({"check": f"quy tắc mới, {label} hại có ý nghĩa (ngày {day})", "metric": metric,
+                        "true_lift": 0.0, "n_per_variant": n,
+                        "probability": round(float(np.mean(z_harm(a, b, n) > Z_MILESTONE)), 4)})
+
+    # Quy tắc mới cả đợt: xem mỗi tuần với z > 3, hai mốc đọc với z > 1,96.
+    weekly = int(plan["daily_eligible_users"] * base["android_share"] * 7 / 2)
+    for metric, label in [("crashed_7d", "crash"), ("removed_7d", "gỡ app")]:
+        p = base[metric]
+        a = np.cumsum(rng.binomial(weekly, p, (REPEATS, WEEKS)), axis=1)
+        b = np.cumsum(rng.binomial(weekly, p, (REPEATS, WEEKS)), axis=1)
+        n = weekly * np.arange(1, WEEKS + 1)
+        z = z_harm(a / n, b / n, n)
+        limit = np.where(np.isin(np.arange(1, WEEKS + 1), MILESTONE_WEEKS), Z_MILESTONE, Z_WEEKLY)
+        out.append({"check": f"quy tắc mới, {label}: cả đợt {WEEKS} lần xem", "metric": metric,
+                    "true_lift": 0.0, "n_per_variant": int(n[-1]),
+                    "probability": round(float(np.mean((z > limit).any(axis=1))), 4)})
     return out
 
 

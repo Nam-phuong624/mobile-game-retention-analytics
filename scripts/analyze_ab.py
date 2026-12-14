@@ -62,8 +62,12 @@ def analyse_stage(users, name, max_day, primary):
               "start_rate_p_value": round(start_check["p_value"], 4),
               "users_control": len(control), "users_treatment": len(treatment)}
     rows = []
+    # Guardrail đo trong 7 ngày: ở mốc 1 chỉ tính user vào trước ngày (mốc - 7).
+    # Mốc 2 được đọc sau khi chờ đủ 7 ngày cho cohort cuối.
+    guard_max_day = max_day - 7 if max_day == STAGE1_DAY else max_day
     for metric in (primary, "removed_7d", "crashed_7d"):
-        c, t = arms([u for u in started if u[metric] != ""])
+        eligible = started if metric == primary else [u for u in started if int(u["enroll_day"]) <= guard_max_day]
+        c, t = arms([u for u in eligible if u[metric] != ""])
         stats = compare(sum(int(u[metric]) for u in c), len(c), sum(int(u[metric]) for u in t), len(t))
         rows.append({"is_simulated": 1, "stage": name, "metric": metric,
                      "role": "chính" if metric == primary else "guardrail",
@@ -74,12 +78,9 @@ def analyse_stage(users, name, max_day, primary):
 
 def decide(rows, checks, primary):
     by = {r["metric"]: r for r in rows}
-    violations = []
-    removed, crashed = by["removed_7d"], by["crashed_7d"]
-    if removed["diff"] >= 0.02 and removed["ci_low"] > 0:
-        violations.append("gỡ app")
-    if crashed["diff"] >= 0.01:
-        violations.append("crash")
+    # Quy tắc ở mốc đọc: vi phạm khi mức hại có ý nghĩa (cả khoảng tin cậy 95% nằm trên 0).
+    violations = [label for metric, label in (("removed_7d", "gỡ app"), ("crashed_7d", "crash"))
+                  if by[metric]["ci_low"] > 0]
     main = by[primary]
     if checks["srm_p_value"] < 0.001 or checks["start_rate_p_value"] < 0.01:
         verdict = "Không đọc kết quả: phân nhóm lỗi"
