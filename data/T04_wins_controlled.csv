@@ -1,0 +1,9 @@
+games_bucket,won_day0,d1_eligible_users,d1_retention
+1. 1 ván,Có thắng,63,0.1111
+1. 1 ván,Không thắng,410,0.0805
+2. 2-3 ván,Có thắng,356,0.1433
+2. 2-3 ván,Không thắng,375,0.096
+3. 4-9 ván,Có thắng,1006,0.1859
+3. 4-9 ván,Không thắng,277,0.148
+4. từ 10 ván,Có thắng,1096,0.3659
+4. từ 10 ván,Không thắng,112,0.1875
