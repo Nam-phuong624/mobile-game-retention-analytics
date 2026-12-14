@@ -31,15 +31,33 @@ Chỉ số phụ: tỷ lệ bỏ giữa ván đầu, số ván bắt đầu ở 
 
 ## Chỉ số bảo vệ
 
-| Guardrail | Mốc tham chiếu lịch sử | Dừng hoặc xem lại khi |
-|---|---|---|
-| Tỷ lệ gỡ app trong 7 ngày (Android) | 44,1% (version 2.62) | Nhóm thử cao hơn đối chứng ≥ 2 điểm % và có ý nghĩa thống kê |
-| Crash trong 7 ngày (Android) | 5,2% (version 2.62) | Cao hơn đối chứng ≥ 1 điểm % |
-| Tỷ lệ user nhận thưởng quảng cáo | 354 / 15.175 user (cả kỳ) | Giảm ≥ 10% tương đối: chỉ cảnh báo |
-| Tỷ lệ user mua trong app | 27 / 15.175 user (cả kỳ) | Chỉ theo dõi |
+| Guardrail | Mốc tham chiếu lịch sử | Xem hằng tuần (dừng khẩn) | Đọc tại mốc 1 và mốc 2 |
+|---|---|---|---|
+| Tỷ lệ gỡ app trong 7 ngày (Android) | 44,1% (version 2.62) | Nhóm thử cao hơn đối chứng với z > 3 | Cao hơn có ý nghĩa: khoảng tin cậy 95% của (thử − đối chứng) nằm trên 0 |
+| Crash trong 7 ngày (Android) | 5,2% (version 2.62) | Như trên | Như trên |
+| Tỷ lệ user nhận thưởng quảng cáo | 354 / 15.175 user (cả kỳ) | Không | Giảm ≥ 10% tương đối: chỉ cảnh báo |
+| Tỷ lệ user mua trong app | 27 / 15.175 user (cả kỳ) | Không | Chỉ theo dõi |
 
 Nguồn: `data/T03_version_quality.csv`, `data/T01_event_counts.csv`, `data/T00_profile.json`.
-Cỡ mẫu này **không đủ** để phát hiện thay đổi nhỏ ở hai chỉ số doanh thu vì tỷ lệ gốc quá thấp.
+
+Gỡ app và crash chỉ tính trên user **đã đủ 7 ngày quan sát** tại thời điểm đọc (mốc 1 đọc ở ngày 28 nên chỉ gồm
+user vào trong 21 ngày đầu).
+
+**Vì sao không dùng ngưỡng cố định** (ví dụ "crash cao hơn ≥ 1 điểm %"): ngưỡng đó nhỏ hơn độ nhiễu của mẫu.
+Khi không có tác động nào, quy tắc này vẫn kích hoạt 31% số lần ở mốc 1 (gỡ app "≥ 2 điểm %": 32%). Quy tắc mới
+báo động giả 2,5% ở mỗi mốc, và khoảng 4,6% cho cả đợt gồm 10 lần xem hằng tuần cùng 2 mốc đọc
+(`data/SIM_ab_power.csv`, tính bằng mô phỏng).
+
+**Mức hại phát hiện được** (power 80%, `data/T06_sample_size.json`):
+
+| Guardrail | Mốc 1 (266 user Android mỗi nhóm) | Mốc 2 (1.064 user mỗi nhóm) |
+|---|---:|---:|
+| Gỡ app | tăng từ 12,1 điểm % | tăng từ 6,1 điểm % |
+| Crash | tăng từ 6,8 điểm % | tăng từ 3,0 điểm % |
+
+Mức hại nhỏ hơn có thể lọt qua: **không có cảnh báo không có nghĩa là an toàn**. Riêng crash, nên soát thêm báo cáo
+crash theo version (ví dụ Crashlytics) trong đợt phát hành dần. Cỡ mẫu này cũng không đủ để phát hiện thay đổi nhỏ
+ở hai chỉ số doanh thu vì tỷ lệ gốc quá thấp.
 
 ## Phân nhóm
 
@@ -90,7 +108,8 @@ Muốn phát hiện mức đó cần khoảng 11 tháng, không thực tế vớ
 | Chờ quan sát D7 của cohort cuối | 7 ngày |
 | Phân tích và quyết định | 3 ngày |
 
-Mỗi chỉ số chính đọc **một lần** tại mốc của nó. Ở mốc giai đoạn 1 không xem D1. Trong lúc chạy chỉ xem guardrail.
+Mỗi chỉ số chính đọc **một lần** tại mốc của nó. Ở mốc giai đoạn 1 không xem D1. Trong lúc chạy chỉ xem guardrail,
+mỗi tuần một lần, theo ngưỡng dừng khẩn ở trên.
 
 ## Tiêu chí quyết định
 
