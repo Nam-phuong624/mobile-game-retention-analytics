@@ -19,3 +19,6 @@
 ## T04 — Insight
 - Xong: `scripts/make_figures.py`, 7 hình, `docs/04_insights.md`.
 - Insight mạnh nhất: không thắng ở ngày cài → D1 thấp (đã kiểm tra trong cùng nhóm số ván). Dùng cho PRD ở T06.
+
+## T05 — Dashboard
+- Xong: `scripts/build_dashboard.py`, `dashboard/index.html` (đã xem ảnh chụp headless), `docs/05_looker_studio_guide.md`.
