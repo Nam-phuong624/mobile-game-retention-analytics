@@ -1,5 +1,5 @@
 {
-  "current": "T03",
+  "current": "T04",
   "tasks": {
     "T00": {
       "status": "passed",
@@ -22,8 +22,8 @@
       "passed_at": "2026-12-14T15:33:50"
     },
     "T04": {
-      "status": "pending",
-      "started_at": null,
+      "status": "in_progress",
+      "started_at": "2026-12-14T15:33:51",
       "passed_at": null
     },
     "T05": {
