@@ -1,35 +1,59 @@
 {
-  "metric": "D1 retention của user mới (loại event hệ thống)",
-  "baseline": 0.1689,
+  "metric": "Tỷ lệ thắng >= 1 ván ở ngày cài, trên user mới có bắt đầu ván (giai đoạn 1)",
+  "baseline": 0.6806,
   "baseline_source": "data/T03_ab_baseline.csv",
   "baseline_window": "2018-08-01..2018-09-30",
-  "baseline_users": 2647,
-  "mde_abs": 0.04,
+  "baseline_users": 2292,
+  "mde_abs": 0.08,
   "alpha": 0.05,
   "power": 0.8,
-  "n_per_variant": 1503,
-  "daily_eligible_users": 43.39,
-  "days_needed": 70,
+  "n_per_variant": 493,
+  "daily_eligible_users": 37.57,
+  "days_needed": 27,
   "sensitivity": [
     {
-      "mde_abs": 0.02,
-      "n_per_variant": 5764,
-      "days_needed": 266
-    },
-    {
-      "mde_abs": 0.03,
-      "n_per_variant": 2617,
-      "days_needed": 121
-    },
-    {
-      "mde_abs": 0.04,
-      "n_per_variant": 1503,
+      "mde_abs": 0.05,
+      "n_per_variant": 1304,
       "days_needed": 70
     },
     {
-      "mde_abs": 0.05,
-      "n_per_variant": 981,
-      "days_needed": 46
+      "mde_abs": 0.08,
+      "n_per_variant": 493,
+      "days_needed": 27
+    },
+    {
+      "mde_abs": 0.1,
+      "n_per_variant": 308,
+      "days_needed": 17
     }
-  ]
+  ],
+  "phase2": {
+    "metric": "D1 retention (loại event hệ thống), cùng đối tượng",
+    "baseline": 0.1811,
+    "mde_abs": 0.04,
+    "n_per_variant": 1576,
+    "days_needed": 84,
+    "sensitivity": [
+      {
+        "mde_abs": 0.02,
+        "n_per_variant": 6066,
+        "days_needed": 323
+      },
+      {
+        "mde_abs": 0.03,
+        "n_per_variant": 2749,
+        "days_needed": 147
+      },
+      {
+        "mde_abs": 0.04,
+        "n_per_variant": 1576,
+        "days_needed": 84
+      },
+      {
+        "mde_abs": 0.05,
+        "n_per_variant": 1027,
+        "days_needed": 55
+      }
+    ]
+  }
 }
