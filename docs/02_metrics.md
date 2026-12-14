@@ -74,7 +74,9 @@ Quy ước chung:
 
 Lưu ý:
 
-- `D1`, `D7` tính theo "active bất kỳ", nên một user chỉ có event hệ thống (ví dụ `app_remove`) vẫn được tính.
-  `data/T03_platform_compare.csv` có thêm cột loại trừ event hệ thống để kiểm tra mức lệch.
+- `D1`, `D7` "active bất kỳ" tính cả user chỉ có event hệ thống (ví dụ `app_remove`). Số Android vì thế bị thổi phồng:
+  D1 là 22,7% theo "active bất kỳ", còn 19,8% khi loại `app_remove`, `app_update`, `os_update`, `app_clear_data`
+  (`data/T03_platform_compare.csv`, cột `d1_retention_in_app`).
+- **Khi ra quyết định sản phẩm, dùng bản loại event hệ thống** (`*_in_app`, và `data/T03_activation_retention.csv`).
 - Tỷ lệ gỡ app chỉ tính được cho **Android** (`app_remove` không có trên iOS), và chỉ trên cohort đã đủ 7 ngày quan sát.
 - Version của user = `app_info.version` tại `first_open`.
