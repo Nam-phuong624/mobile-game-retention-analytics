@@ -1,0 +1,11 @@
+segment_type,segment,users,d1_eligible_users,d1_retention,d7_eligible_users,d7_retention
+all,Tất cả user mới,4319,4251,0.1955,3998,0.0535
+day0_mode,Chỉ Progressive,1019,1011,0.2285,956,0.0544
+day0_mode,Chỉ Quickplay,1743,1718,0.1641,1610,0.0509
+day0_mode,Cả hai chế độ,974,966,0.2733,919,0.0773
+day0_mode,Không bắt đầu ván,583,556,0.0971,513,0.0175
+day0_wins,1. Không bắt đầu ván,583,556,0.0971,513,0.0175
+day0_wins,"2. Có chơi, chưa thắng",1192,1174,0.1116,1113,0.0305
+day0_wins,3. Thắng 1-2 ván,961,952,0.1807,881,0.0488
+day0_wins,4. Thắng 3-9 ván,1214,1205,0.2598,1146,0.0812
+day0_wins,5. Thắng từ 10 ván,369,364,0.4423,345,0.1014
