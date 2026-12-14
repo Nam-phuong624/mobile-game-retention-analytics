@@ -1,0 +1,11 @@
+{
+  "event_count": 5700000,
+  "user_count": 15175,
+  "day_count": 114,
+  "min_date": "2018-06-12",
+  "max_date": "2018-10-03",
+  "platforms": [
+    "ANDROID",
+    "IOS"
+  ]
+}
