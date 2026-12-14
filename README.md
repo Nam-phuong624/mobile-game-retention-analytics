@@ -71,7 +71,7 @@ khi đó giai đoạn 2 sẽ không kết luận được.
 
 [docs/09_ab_test_simulation.md](docs/09_ab_test_simulation.md) là **mô phỏng**: user giả, tác động do người viết giả định,
 baseline lấy từ dữ liệu thật. Nó dùng để tập dượt cách đọc kết quả, không chứng minh giải pháp có hiệu quả.
-Mô phỏng chỉ ra hai guardrail trong kế hoạch còn yếu (quy tắc crash hay báo động giả, ngưỡng gỡ app nhỏ hơn độ nhiễu).
+Mô phỏng cho thấy ngưỡng guardrail cố định báo động giả quá nhiều; kế hoạch A/B đã được sửa theo đó.
 
 ## Cấu trúc
 

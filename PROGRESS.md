@@ -41,4 +41,8 @@
 ## Sau T08 — MÔ PHỎNG A/B test
 - Xong: `scripts/simulate_ab.py`, `scripts/analyze_ab.py`, `data/SIM_ab_*`, `docs/09_ab_test_simulation.md`.
 - Mô phỏng, không phải kết quả thật. Phát hiện: quy tắc crash hay báo động giả, ngưỡng gỡ app nhỏ hơn độ nhiễu
-  (chưa sửa trong kế hoạch).
+  (đã sửa, xem mục dưới).
+
+## Sau T08 — sửa guardrail
+- Quy tắc mới: xem tuần z > 3, hai mốc theo ý nghĩa thống kê, chỉ user đủ 7 ngày; ghi mức hại phát hiện được.
+- Sửa lỗi trong mô phỏng: mốc 1 từng tính cả user chưa đủ 7 ngày cho gỡ app/crash.

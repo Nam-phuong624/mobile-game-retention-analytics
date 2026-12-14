@@ -36,13 +36,16 @@ Không có dấu hiệu phân nhóm lỗi.
 | Mốc | Chỉ số | Đối chứng | Thử | Chênh lệch | Khoảng tin cậy 95% | p |
 |---|---|---:|---:|---:|---|---:|
 | 1 | Thắng ≥ 1 ván ở ngày cài | 68,1% | 77,7% | +9,6 điểm | +4,2 đến +15,0 | 0,0005 |
-| 1 | Gỡ app 7 ngày (Android) | 41,3% | 42,4% | +1,1 điểm | −6,2 đến +8,5 | 0,76 |
-| 1 | Crash 7 ngày (Android) | 6,6% | 4,7% | −1,9 điểm | −5,3 đến +1,5 | 0,28 |
+| 1 | Gỡ app 7 ngày (Android) | 39,1% | 45,0% | +5,9 điểm | −2,5 đến +14,4 | 0,17 |
+| 1 | Crash 7 ngày (Android) | 6,8% | 4,6% | −2,2 điểm | −6,1 đến +1,8 | 0,28 |
 | 2 | D1 retention | 18,7% | 19,5% | +0,7 điểm | −2,0 đến +3,5 | 0,61 |
 | 2 | Gỡ app 7 ngày (Android) | 43,0% | 44,3% | +1,2 điểm | −3,0 đến +5,5 | 0,57 |
 | 2 | Crash 7 ngày (Android) | 4,7% | 5,0% | +0,2 điểm | −1,6 đến +2,1 | 0,80 |
 
-Nguồn: `data/SIM_ab_results.csv`.
+Nguồn: `data/SIM_ab_results.csv`. Gỡ app và crash ở mốc 1 chỉ gồm user đã đủ 7 ngày quan sát (vào trong 21 ngày đầu).
+
+Ở mốc 1, gỡ app của nhóm thử cao hơn 5,9 điểm dù tác động được đặt là **0**. Đó là nhiễu: khoảng tin cậy chứa 0.
+Quy tắc cũ ("cao hơn ≥ 2 điểm và có ý nghĩa") không kích hoạt, nhưng ai chỉ nhìn con số chênh lệch sẽ tưởng có hại.
 
 ## Quyết định theo quy tắc trong kế hoạch
 
@@ -72,15 +75,24 @@ Tỷ lệ số lần thấy nhóm thử tăng **có ý nghĩa thống kê** (`da
 Cỡ mẫu đạt đúng power khoảng 80% ở MDE đã chọn. Nếu tác động thật lên D1 chỉ là 2 điểm, **khoảng 7 trong 10 lần
 thử nghiệm sẽ không thấy gì**.
 
-## Chỗ yếu của kế hoạch mà mô phỏng chỉ ra
+## Chỗ yếu mà mô phỏng chỉ ra, và đã sửa gì
 
-1. **Quy tắc crash báo động giả quá nhiều.** "Cao hơn đối chứng ≥ 1 điểm %" kích hoạt 27,6% số lần ở mốc 1 và
-   14,6% ở mốc 2 dù không có tác động nào. Nên yêu cầu thêm ý nghĩa thống kê, hoặc đặt biên không thua kém.
-2. **Ngưỡng gỡ app 2 điểm nhỏ hơn độ nhiễu.** Khoảng tin cậy rộng khoảng ±7 điểm ở mốc 1 và ±4 điểm ở mốc 2,
-   nên mức hại 2 điểm gần như không phát hiện được.
-3. **Giai đoạn 2 dễ không kết luận được** nếu tác động đúng như ước tính thận trọng.
+Bản kế hoạch trước dùng ngưỡng cố định cho hai guardrail. Khi không có tác động nào:
 
-Kế hoạch trong `docs/06_ab_test_plan.md` chưa được sửa theo ba điểm này.
+| Quy tắc | Báo động giả ở mốc 1 | Ở mốc 2 |
+|---|---:|---:|
+| Cũ: crash nhóm thử cao hơn ≥ 1 điểm % | 31% | 15% |
+| Cũ: gỡ app cao hơn ≥ 2 điểm % (chỉ xét chênh lệch, chưa xét ý nghĩa) | 32% | 18% |
+| Mới: cao hơn có ý nghĩa thống kê (cả hai guardrail) | 2,5% | 2,5% |
+
+Riêng quy tắc gỡ app cũ còn kèm điều kiện "có ý nghĩa thống kê", nên ngưỡng 2 điểm không có tác dụng: mẫu không
+đủ để mức 2 điểm đạt ý nghĩa.
+
+Kế hoạch trong `docs/06_ab_test_plan.md` **đã được sửa**: dừng khẩn hằng tuần khi z > 3, đọc tại hai mốc theo ý
+nghĩa thống kê (báo động giả cả đợt khoảng 4,6%), chỉ tính user đủ 7 ngày, và ghi rõ mức hại nhỏ nhất phát hiện được.
+
+Còn một chỗ yếu chưa giải quyết được bằng quy tắc: **giai đoạn 2 dễ không kết luận được** nếu tác động đúng như ước
+tính thận trọng.
 
 ## Không được dùng tài liệu này để
 
