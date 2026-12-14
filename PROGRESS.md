@@ -37,3 +37,8 @@
 - Lý do: chỉ 470/1.192 người chưa thắng từng thua; lọc theo "sắp thua" còn làm lệch hai nhóm.
 - Đã sửa PRD, kế hoạch A/B (2 giai đoạn: 493 và 1.576 user/nhóm), wireframe, backlog, README, CV bullets.
 - Người dùng yêu cầu không thêm Co-Authored-By; việc viết lại lịch sử cũ và `git push` do người dùng chạy.
+
+## Sau T08 — MÔ PHỎNG A/B test
+- Xong: `scripts/simulate_ab.py`, `scripts/analyze_ab.py`, `data/SIM_ab_*`, `docs/09_ab_test_simulation.md`.
+- Mô phỏng, không phải kết quả thật. Phát hiện: quy tắc crash hay báo động giả, ngưỡng gỡ app nhỏ hơn độ nhiễu
+  (chưa sửa trong kế hoạch).
