@@ -27,6 +27,40 @@
       "days_needed": 17
     }
   ],
+  "guardrails": [
+    {
+      "metric": "removed_7d",
+      "stage": 1,
+      "baseline": 0.4406,
+      "cohort_days": 21,
+      "android_users_per_variant": 266,
+      "detectable_harm": 0.1212
+    },
+    {
+      "metric": "removed_7d",
+      "stage": 2,
+      "baseline": 0.4406,
+      "cohort_days": 84,
+      "android_users_per_variant": 1064,
+      "detectable_harm": 0.0606
+    },
+    {
+      "metric": "crashed_7d",
+      "stage": 1,
+      "baseline": 0.0516,
+      "cohort_days": 21,
+      "android_users_per_variant": 266,
+      "detectable_harm": 0.0678
+    },
+    {
+      "metric": "crashed_7d",
+      "stage": 2,
+      "baseline": 0.0516,
+      "cohort_days": 84,
+      "android_users_per_variant": 1064,
+      "detectable_harm": 0.0303
+    }
+  ],
   "phase2": {
     "metric": "D1 retention (loại event hệ thống), cùng đối tượng",
     "baseline": 0.1811,

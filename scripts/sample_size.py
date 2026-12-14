@@ -24,6 +24,8 @@ WINDOW_START, WINDOW_END = "2018-08-01", "2018-09-30"
 ALPHA, POWER = 0.05, 0.80
 PHASE1_MDE, PHASE1_SENSITIVITY = 0.08, [0.05, 0.08, 0.10]
 PHASE2_MDE, PHASE2_SENSITIVITY = 0.04, [0.02, 0.03, 0.04, 0.05]
+# Số ngày tuyển có đủ 7 ngày quan sát: mốc 1 đọc ở ngày 28, mốc 2 sau khi chờ thêm 7 ngày.
+STAGE1_COHORT_DAYS, STAGE2_COHORT_DAYS = 21, 84
 
 
 def n_per_variant(baseline, mde, alpha, power):
@@ -39,6 +41,41 @@ def load_window():
     with (ROOT / SOURCE).open(encoding="utf-8", newline="") as f:
         return [r for r in csv.DictReader(f)
                 if WINDOW_START <= r["cohort_date"] <= WINDOW_END and r["d1_starters"]]
+
+
+def read_rows(name):
+    with (ROOT / "data" / name).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def detectable_harm(baseline, n):
+    """Mức tăng nhỏ nhất phát hiện được với power POWER, kiểm định tại alpha/2 về phía có hại."""
+    za = NormalDist().inv_cdf(1 - ALPHA / 2)
+    zb = NormalDist().inv_cdf(POWER)
+    delta = 0.0
+    for _ in range(50):
+        p2 = baseline + delta
+        pbar = (baseline + p2) / 2
+        delta = (za * math.sqrt(2 * pbar * (1 - pbar) / n)
+                 + zb * math.sqrt((baseline * (1 - baseline) + p2 * (1 - p2)) / n))
+    return delta
+
+
+def guardrails(daily):
+    """Guardrail Android: chỉ tính user đã đủ 7 ngày quan sát tại mỗi mốc."""
+    platforms = {r["platform"]: int(r["users"]) for r in read_rows("T03_platform_compare.csv")}
+    share = platforms["ANDROID"] / sum(platforms.values())
+    android = next(r for r in read_rows("T03_version_quality.csv")
+                   if r["platform"] == "ANDROID" and r["app_version"] == "2.62")
+    out = []
+    for metric, column in [("removed_7d", "uninstall_rate"), ("crashed_7d", "crash_rate")]:
+        base = float(android[column])
+        for stage, cohort_days in [(1, STAGE1_COHORT_DAYS), (2, STAGE2_COHORT_DAYS)]:
+            n = int(daily * share * cohort_days / 2)
+            out.append({"metric": metric, "stage": stage, "baseline": base, "cohort_days": cohort_days,
+                        "android_users_per_variant": n,
+                        "detectable_harm": round(detectable_harm(base, n), 4)})
+    return out
 
 
 def main():
@@ -70,6 +107,7 @@ def main():
         "daily_eligible_users": daily,
         "days_needed": phase1["days_needed"],
         "sensitivity": [plan(win_rate, m) for m in PHASE1_SENSITIVITY],
+        "guardrails": guardrails(daily),
         "phase2": {
             "metric": "D1 retention (loại event hệ thống), cùng đối tượng",
             "baseline": d1,
