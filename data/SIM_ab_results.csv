@@ -1,0 +1,7 @@
+is_simulated,stage,metric,role,n_control,n_treatment,rate_control,rate_treatment,diff,ci_low,ci_high,p_value
+1,Mốc 1 (ngày 28),day0_win,chính,507,524,0.6805,0.7767,0.0962,0.0422,0.1503,0.0005
+1,Mốc 1 (ngày 28),removed_7d,guardrail,349,342,0.4126,0.424,0.0114,-0.0622,0.0849,0.7619
+1,Mốc 1 (ngày 28),crashed_7d,guardrail,349,342,0.0659,0.0468,-0.0191,-0.0534,0.0152,0.2762
+1,Mốc 2 (ngày 84),d1,chính,1506,1604,0.1873,0.1945,0.0073,-0.0204,0.0349,0.6066
+1,Mốc 2 (ngày 84),removed_7d,guardrail,1018,1069,0.4303,0.4425,0.0122,-0.0303,0.0548,0.5739
+1,Mốc 2 (ngày 84),crashed_7d,guardrail,1018,1069,0.0472,0.0496,0.0024,-0.016,0.0208,0.7961

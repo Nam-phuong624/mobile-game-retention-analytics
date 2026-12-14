@@ -1,0 +1,21 @@
+{
+  "note": "MÔ PHỎNG - không phải kết quả thử nghiệm",
+  "stages": {
+    "Mốc 1 (ngày 28)": {
+      "srm_p_value": 0.8172,
+      "start_rate_p_value": 0.3988,
+      "users_control": 595,
+      "users_treatment": 603,
+      "verdict": "Chạy tiếp đến mốc 2",
+      "guardrail_violations": []
+    },
+    "Mốc 2 (ngày 84)": {
+      "srm_p_value": 0.1943,
+      "start_rate_p_value": 0.1379,
+      "users_control": 1767,
+      "users_treatment": 1845,
+      "verdict": "Không kết luận được",
+      "guardrail_violations": []
+    }
+  }
+}
