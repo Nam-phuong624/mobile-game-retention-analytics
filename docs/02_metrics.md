@@ -45,3 +45,36 @@ WWP = user mới được kích hoạt + user cũ quay lại và vẫn thắng
 | Tỷ lệ user mua trong app | Mất nguồn thu | Theo dõi, không đặt ngưỡng vì mẫu quá nhỏ |
 
 Ngưỡng là đề xuất ban đầu, cần hiệu chỉnh theo biến động hằng tuần thực tế.
+
+## Công thức
+
+Quy ước chung:
+
+- **User** = `user_pseudo_id` (định danh theo lượt cài, không phải theo người).
+- **Ngày** = `event_date` (múi giờ của property).
+- **User mới** = user có event `first_open` trong cửa sổ dữ liệu; **ngày cài** = `event_date` đầu tiên của event đó.
+- **Active** trong ngày = có ít nhất 1 event bất kỳ trong ngày đó.
+- Chỉ số retention của cohort chưa đủ ngày quan sát được **để trống**, không ghi 0.
+
+| Chỉ số | Định nghĩa | Công thức | Event / cột |
+|---|---|---|---|
+| `DAU` | User active trong ngày | `COUNT(DISTINCT user_pseudo_id)` theo `event_date`, `platform` | mọi event |
+| WWP (North Star) | User thắng ≥ 1 ván trong tuần | `COUNT(DISTINCT user_pseudo_id)` theo tuần | `level_complete`, `level_complete_quickplay` |
+| Activation ngày 0 | User mới thắng ≥ 1 ván trong ngày cài | user mới thắng ở ngày 0 / user mới | `first_open`, 2 event thắng |
+| `D1` retention | Quay lại đúng 1 ngày sau ngày cài | user của cohort active ở ngày +1 / `cohort_size` | `first_open`, mọi event |
+| `D7` retention | Quay lại đúng ngày thứ 7 | user của cohort active ở ngày +7 / `cohort_size` | `first_open`, mọi event |
+| Level funnel | Tỷ lệ user mới đi qua từng bước | user mới đã qua mọi bước trước và bước này / user mới | `first_open`, `level_start`, `level_complete`, tham số `level` |
+| Tỷ lệ qua màn | Độ khó của một màn | user qua màn L / user bắt đầu màn L | `level_start`, `level_complete`, `level` |
+| Ván bắt đầu trên mỗi DAU | Độ sâu sử dụng | số event bắt đầu ván / `DAU` | `level_start`, `level_start_quickplay` |
+| Tỷ lệ gỡ app theo version | User mới của một version gỡ app trong 7 ngày đầu | user mới của version có `app_remove` ở ngày 0–7 / user mới của version | `app_remove`, `first_open`, `app_info.version` |
+| Crash-free users | User không gặp crash | 1 − user có `app_exception` / user active | `app_exception` |
+| Tỷ lệ thua ván | Ván thua trên ván có kết quả | thua / (thắng + thua) | `level_fail*`, `level_complete*` |
+| Tỷ lệ user nhận thưởng quảng cáo | Mức tiếp cận rewarded ad | user có `ad_reward` / user active | `ad_reward` |
+| Tỷ lệ user mua trong app | Chuyển đổi IAP | user có `in_app_purchase` / user active | `in_app_purchase` |
+
+Lưu ý:
+
+- `D1`, `D7` tính theo "active bất kỳ", nên một user chỉ có event hệ thống (ví dụ `app_remove`) vẫn được tính.
+  `data/T03_platform_compare.csv` có thêm cột loại trừ event hệ thống để kiểm tra mức lệch.
+- Tỷ lệ gỡ app chỉ tính được cho **Android** (`app_remove` không có trên iOS), và chỉ trên cohort đã đủ 7 ngày quan sát.
+- Version của user = `app_info.version` tại `first_open`.
