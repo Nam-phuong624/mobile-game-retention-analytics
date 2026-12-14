@@ -7,9 +7,9 @@
       "passed_at": "2026-12-14T15:27:28"
     },
     "T01": {
-      "status": "in_progress",
+      "status": "passed",
       "started_at": "2026-12-14T15:27:29",
-      "passed_at": null
+      "passed_at": "2026-12-14T15:29:08"
     },
     "T02": {
       "status": "pending",
